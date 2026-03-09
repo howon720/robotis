@@ -725,7 +725,7 @@ double SwerveDriveController::shortest_angular_distance(double from, double to)
   return result;
 }
 
-controller_interface::return_type SwerveDriveController::update(
+controller_interface::return_type SwerveDriveController::update(   // main loop
   const rclcpp::Time & time, const rclcpp::Duration & period)
 {
   double time_gap = std::max(0.001, period.seconds());
@@ -954,10 +954,10 @@ controller_interface::return_type SwerveDriveController::update(
     // 4.1.derivate the each wheel velocity and steering angle
     double wheel_vel_x = target_vx_ - target_wz_ * module_y;
     double wheel_vel_y = target_vy_ + target_wz_ * module_x;
-    double target_steering_angle_robot = std::atan2(wheel_vel_y, wheel_vel_x + 1e-9);
+    double target_steering_angle_robot = std::atan2(wheel_vel_y, wheel_vel_x + 1e-9);    // 요기도 있고
     double target_wheel_speed = std::sqrt(wheel_vel_x * wheel_vel_x + wheel_vel_y * wheel_vel_y);
     double target_steering_joint_angle =
-      normalize_angle(target_steering_angle_robot - angle_offset);
+      normalize_angle(target_steering_angle_robot - angle_offset);  // 요기도 있음
 
     // 4.2. read the current steering angle from the hardware interface
     double current_steering_angle = 0.0;
@@ -1024,7 +1024,7 @@ controller_interface::return_type SwerveDriveController::update(
           }
         }
       }
-    }
+    } // ??
 
     // 4.4. check if the target steering angle is within the limits
     bool is_no_limitation = false;
